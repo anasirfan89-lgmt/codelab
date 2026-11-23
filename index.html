@@ -124,7 +124,9 @@ button:active{transform:scale(.97)}
 @media(max-width:760px){.profile-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.profile-grid{grid-template-columns:1fr}}
 
-</style></head>
+</style><script defer src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+</head>
 <body>
 
 <style>
@@ -224,28 +226,58 @@ function input(label,id,value,hint=""){return `<div class="field"><label>${label
 function buttons(){return `<div class="btnrow"><button class="btn" id="run">↻ Solve / Update</button><button class="btn secondary" id="play">▶ Play</button><button class="btn ghost" id="pause" disabled>Ⅱ Pause</button><button class="btn ghost" id="next">Next step →</button><button class="btn ghost" id="reset">Reset</button><select id="speed" aria-label="Animation speed" style="border:1px solid var(--line);border-radius:9px;padding:8px;background:#fff;color:var(--ink)"><option value="1400">Slow</option><option value="850" selected>Normal</option><option value="400">Fast</option></select></div><div class="hint" id="playstatus" aria-live="polite">Change your values, select Solve / Update, then press Play to watch each step.</div>`}
 
 function completePythonExample(){
-  return `print("Name: Anas Irfan")\nprint("Program: BS Cyber Security Technology")`;
+  return `print("Hello, CodeLab!")\nprint("Name: Anas Irfan")\nprint("Program: BS Cyber Security Technology")\n\n# Try changing this code!\nfor number in range(1, 4):\n    print("Number:", number)`;
 }
 function syncPythonLab(){
   const editor=$("pythonCode"),status=$("pythonStatus"),out=$("pythonOutput");
   if(!editor)return;
   editor.value=completePythonExample();
-  if(status)status.textContent="Ready. Click Run Python to display your details.";
-  if(out)out.textContent="Your details will appear here.";
+  if(status)status.textContent="Loading browser-based Python engine…";
+  if(out)out.textContent="Python output will appear here.";
   $("pythonRun").onclick=runPythonCode;
   $("pythonRefresh").onclick=()=>{
     editor.value=completePythonExample();
-    out.textContent="Your details will appear here.";
-    status.textContent="Your name and program code restored.";
+    out.textContent="Example restored. Click Run Python to execute it.";
+    status.textContent=window.Sk?"✓ Python engine ready.":"Loading Python engine…";
   };
+  if(window.Sk)status.textContent="✓ Python engine ready. Your code runs in this browser.";
+  else{
+    let tries=0;
+    const wait=setInterval(()=>{
+      tries++;
+      if(window.Sk){clearInterval(wait);status.textContent="✓ Python engine ready. Your code runs in this browser.";}
+      else if(tries>=30){clearInterval(wait);status.textContent="Python engine could not load. Check your internet connection and refresh the page.";}
+    },250);
+  }
 }
-function runPythonCode(){
+async function runPythonCode(){
   const status=$("pythonStatus"),out=$("pythonOutput"),btn=$("pythonRun"),editor=$("pythonCode");
   if(!editor)return;
-  // This compact display mode intentionally avoids loading Pyodide, which was timing out.
-  // It displays the requested fixed details when Run is clicked; it does not execute Python.
-  out.textContent="Name: Anas Irfan\nProgram: BS Cyber Security Technology";
-  status.textContent="✓ Details displayed.";
+  if(!window.Sk){out.textContent="Python engine is still loading. Please wait a moment and try again.";status.textContent="Loading Python engine…";return;}
+  const code=editor.value;
+  if(!code.trim()){out.textContent="Write some Python code first.";status.textContent="Nothing to run.";return;}
+  if(code.length>12000){out.textContent="Please keep the code under 12,000 characters.";status.textContent="Code is too long.";return;}
+  let output="";
+  const previous=btn.textContent;
+  btn.disabled=true;btn.textContent="Running…";out.textContent="Running your Python code…";status.textContent="Executing Python in your browser…";
+  try{
+    Sk.configure({
+      output:function(text){output+=text;},
+      read:function(filename){
+        if(Sk.builtinFiles===undefined||Sk.builtinFiles.files[filename]===undefined)throw "File not found: '"+filename+"'";
+        return Sk.builtinFiles.files[filename];
+      },
+      __future__:Sk.python3
+    });
+    await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,code,true));
+    out.textContent=output||"(Program finished with no printed output.)";
+    status.textContent="✓ Python code executed successfully.";
+  }catch(error){
+    out.textContent=String(error);
+    status.textContent="Python error — check your code and try again.";
+  }finally{
+    btn.disabled=false;btn.textContent=previous;
+  }
 }
 
 function renderLab(){let h="";
@@ -261,14 +293,14 @@ if(current==="rs")h=`<div class="workspace"><div class="box"><h3>Reed–Solomon 
 $("lab").innerHTML=h + `
 <details class="python-shell"><summary>🐍 Live Python Coding <span style="font-weight:400;color:#b8d2d2">— open editor and output</span></summary><div class="python-panel" id="pythonPanel">
   <div class="python-head">
-    <div><h3>🐍 Live Python Coding</h3><p>Your name and program details · Click Run to display the details</p></div>
+    <div><h3>🐍 Live Python Coding</h3><p>Write Python code and click Run to execute it in your browser</p></div>
     <div class="python-actions"><button class="python-run" id="pythonRun">▶ Run Python</button><button class="python-reset" id="pythonRefresh">↻ Restore example</button></div>
   </div>
   <div class="python-body">
     <div class="python-editor-wrap"><div class="python-label">Python editor</div><textarea id="pythonCode" spellcheck="false" aria-label="Python code editor"></textarea><div class="python-status" id="pythonStatus">Preparing Python runtime…</div></div>
     <div class="python-output-wrap"><div class="python-label">Program output</div><pre id="pythonOutput">Your Python output will appear here.</pre></div>
   </div>
-  <div class="python-foot">Display-only mode: no Python runtime or internet connection required.</div>
+  <div class="python-foot">Runs basic Python in your browser using Skulpt. An internet connection is needed to load the Python engine; no Python installation is required.</div>
 </div></details>`; syncPythonLab(); $("run").onclick=()=>{stopPlayback();runAlgo();$("playstatus").textContent="Solved using the current input. Press Play to animate the steps.";};$("play").onclick=()=>startPlayback();$("pause").onclick=()=>stopPlayback("Paused.");$("next").onclick=()=>{stopPlayback();if(stepIndex<steps.length-1)stepIndex++;showSteps();};$("reset").onclick=()=>{stopPlayback();stepIndex=0;renderLab();runAlgo();};runAlgo();}
 let playbackTimer=null;
 function stopPlayback(message="Playback stopped."){
