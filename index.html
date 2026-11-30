@@ -596,4 +596,61 @@ initProfile();
  else setupCodeFlow();
 })();
 </script>
+
+<script>
+/* Final interaction pass: reliable dashboard navigation and CodeFlow controls */
+(function(){
+ function wireDashboard(){
+  const byId=id=>document.getElementById(id);
+  // Navigation always targets a visible, initialized section.
+  document.querySelectorAll('.dashboard-nav a').forEach(link=>{
+   link.addEventListener('click',event=>{
+    const target=link.getAttribute('href');
+    if(target==='#pythonPanel'){
+     event.preventDefault();
+     if(typeof setModule==='function')setModule('intro');
+     requestAnimationFrame(()=>byId('pythonPanel')?.scrollIntoView({behavior:'smooth',block:'center'}));
+    }else if(target==='#workspace'){
+     event.preventDefault();
+     byId('learn')?.scrollIntoView({behavior:'smooth'});
+    }else if(target==='#learn'||target==='#home'){
+     event.preventDefault();
+     byId(target.slice(1))?.scrollIntoView({behavior:'smooth'});
+    }
+   });
+  });
+  // Every feature card selects its real algorithm and brings the lab into view.
+  document.querySelectorAll('.feature-card[data-jump]').forEach(card=>{
+   card.addEventListener('click',()=>{
+    const id=card.dataset.jump;
+    if(typeof setModule==='function')setModule(id);
+    byId('learn')?.scrollIntoView({behavior:'smooth',block:'start'});
+   });
+  });
+  // Live demo: repeat each q-ary symbol three times and show validation feedback.
+  const input=byId('codeflowInput'),button=byId('codeflowEncode');
+  const inOut=byId('flowInput'),encodedOut=byId('flowEncoded'),out=byId('flowOutput'),status=byId('codeflowStatus');
+  if(input&&button&&inOut&&encodedOut&&out&&status){
+   const encode=()=>{
+    const value=input.value.trim();
+    button.disabled=false;
+    button.textContent='Encode Message →';
+    if(!value){status.textContent='Please enter a message using digits 0–3.';input.focus();return;}
+    if(!/^[0-3]+$/.test(value)){status.textContent='Invalid message: use digits 0, 1, 2, or 3 only.';input.focus();return;}
+    const symbols=Array.from(value,ch=>ch.repeat(3));
+    inOut.textContent=value;
+    encodedOut.textContent=symbols.join(' · ');
+    out.textContent=symbols.join(' ');
+    status.textContent='✓ Encoding complete — each symbol is repeated three times.';
+    button.textContent='Encoded ✓';
+   };
+   button.addEventListener('click',encode);
+   input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();encode();}});
+   input.addEventListener('input',()=>{status.textContent='Ready — enter digits 0–3 and select Encode Message.';});
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wireDashboard,{once:true});
+ else wireDashboard();
+})();
+</script>
 </body></html>
