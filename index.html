@@ -235,6 +235,9 @@ header nav a{color:#d3dcf4;font-weight:700}
 .dashboard-nav .python-action:hover{background:linear-gradient(135deg,#3a2868,#302658);border-color:#b18aff;box-shadow:0 0 18px #a77bff33}
 .nav-action-icon{font-size:14px;line-height:1}
 @media(max-width:620px){.dashboard-nav{gap:5px}.dashboard-nav .nav-link{padding:8px 7px}.dashboard-nav .nav-action{padding:8px 9px;font-size:10px}}
+
+.dashboard-nav .home-action{color:#8ff2c7;background:linear-gradient(135deg,#123d38,#172e3d);border-color:#348d78;box-shadow:0 5px 16px #0003}
+.dashboard-nav .home-action:hover{color:#c2ffe7;background:linear-gradient(135deg,#185449,#1d4050);border-color:#61efbd;box-shadow:0 0 18px #43e5b533}
 </style>
 <section id="codelabWelcome" aria-label="CodeLab landing page">
  <div class="welcome-nav"><div class="welcome-brand"><span class="welcome-logo">C</span>CodeLab</div><small>NON-BINARY CODES · ENCODING · DECODING</small></div>
@@ -251,7 +254,7 @@ header nav a{color:#d3dcf4;font-weight:700}
  document.getElementById('launchCodeLab').addEventListener('click',()=>openCodeLab('learn'));
  document.getElementById('browseCodeLab').addEventListener('click',()=>openCodeLab('modules'));
 </script>
-<header><div class="brand"><div class="logo">C</div>CodeLab <span style="font-weight:500;color:#80919b;font-size:12px">/ DIGITAL LEARNING</span></div><nav class="dashboard-nav"><a class="nav-link" href="#home">Home</a><a class="nav-link" href="#learn">Learn</a><a class="nav-action live-action" href="#workspace"><span class="nav-action-icon">⚡</span> Live Lab</a><a class="nav-action python-action" href="#pythonPanel"><span class="nav-action-icon">⌘</span> Python Lab</a></nav><span style="font-size:12px;color:#71838d">No account · Runs locally</span></header>
+<header><div class="brand"><div class="logo">C</div>CodeLab <span style="font-weight:500;color:#80919b;font-size:12px">/ DIGITAL LEARNING</span></div><nav class="dashboard-nav"><a class="nav-action home-action" href="#home"><span class="nav-action-icon">⌂</span> Home</a><a class="nav-link" href="#learn">Learn</a><a class="nav-action live-action" href="#workspace"><span class="nav-action-icon">⚡</span> Live Lab</a><a class="nav-action python-action" href="#pythonPanel"><span class="nav-action-icon">⌘</span> Python Lab</a></nav><span style="font-size:12px;color:#71838d">No account · Runs locally</span></header>
 <div class="wrap">
 <section class="dashboard-overview" id="home">
  <div class="dashboard-topline"><div><span class="dash-kicker">CODELAB LEARNING SPACE</span><h1>Explore. Encode. Decode.</h1><p>Choose a learning area or jump into a live encoding experiment.</p></div><span class="dash-chip">● Interactive environment</span></div>
