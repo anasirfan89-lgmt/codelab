@@ -217,6 +217,8 @@ header nav a{color:#d3dcf4;font-weight:700}
 /* Header navigation matches the supplied CodeLab reference */
 .dashboard-nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px)}.dashboard-nav a{font-size:12px;font-weight:800;letter-spacing:.2px;color:#d8e4ff;text-decoration:none;padding:9px 0;transition:color .2s}.dashboard-nav a:hover{color:#53eaff}
 @media(max-width:620px){.dashboard-nav{gap:12px}.dashboard-nav a{font-size:10px}}
+
+#codeflowEncode{position:relative;z-index:5;pointer-events:auto;cursor:pointer}#codeflowInput{position:relative;z-index:5;pointer-events:auto}#codeflowEncode.encoded-success{background:linear-gradient(90deg,#5be6ad,#46d8ed);color:#08172a}
 </style>
 <section id="codelabWelcome" aria-label="CodeLab landing page">
  <div class="welcome-nav"><div class="welcome-brand"><span class="welcome-logo">C</span>CodeLab</div><small>NON-BINARY CODES · ENCODING · DECODING</small></div>
@@ -562,4 +564,36 @@ function initProfile(){
 }
 
 initProfile();
-</script></body></html>
+</script><script>
+/* CodeFlow live demo reliable event binding */
+(function(){
+ function setupCodeFlow(){
+  const input=document.getElementById('codeflowInput');
+  const button=document.getElementById('codeflowEncode');
+  const inputOut=document.getElementById('flowInput');
+  const encodedOut=document.getElementById('flowEncoded');
+  const outputOut=document.getElementById('flowOutput');
+  const status=document.getElementById('codeflowStatus');
+  if(!input||!button||!inputOut||!encodedOut||!outputOut||!status)return;
+  function encodeMessage(){
+   const value=input.value.trim();
+   if(!value){status.textContent='Enter a message first.';input.focus();return;}
+   if(!/^[0-3]+$/.test(value)){status.textContent='Invalid input. Use digits 0, 1, 2, or 3 only.';input.focus();return;}
+   const encoded=Array.from(value,ch=>ch.repeat(3));
+   inputOut.textContent=value;
+   encodedOut.textContent=encoded.join(' · ');
+   outputOut.textContent=encoded.join(' ');
+   status.textContent='Success! Each input symbol has been repeated 3 times.';
+   button.textContent='Encoded ✓';
+   button.classList.add('encoded-success');
+   window.setTimeout(()=>{button.textContent='Encode Message →';button.classList.remove('encoded-success');},1100);
+  }
+  button.addEventListener('click',encodeMessage);
+  input.addEventListener('keydown',event=>{if(event.key==='Enter')encodeMessage();});
+  input.addEventListener('input',()=>{status.textContent='Ready to encode your message.';});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupCodeFlow,{once:true});
+ else setupCodeFlow();
+})();
+</script>
+</body></html>
