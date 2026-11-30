@@ -222,6 +222,19 @@ header nav a{color:#d3dcf4;font-weight:700}
 @media(max-width:620px){.dashboard-nav{gap:12px}.dashboard-nav a{font-size:10px}}
 
 #codeflowEncode{position:relative;z-index:5;pointer-events:auto;cursor:pointer}#codeflowInput{position:relative;z-index:5;pointer-events:auto}#codeflowEncode.encoded-success{background:linear-gradient(90deg,#5be6ad,#46d8ed);color:#08172a}
+
+/* Refined compact navigation controls */
+.dashboard-nav{display:flex;align-items:center;gap:clamp(8px,1.5vw,18px);flex-wrap:wrap}
+.dashboard-nav a{font-size:12px;font-weight:800;letter-spacing:.15px;text-decoration:none;transition:all .2s ease;white-space:nowrap}
+.dashboard-nav .nav-link{color:#b8c7e6;padding:9px 11px;border-radius:9px}
+.dashboard-nav .nav-link:hover{color:#62eaff;background:#132b46}
+.dashboard-nav .nav-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:11px;border:1px solid;box-shadow:0 5px 16px #0003}
+.dashboard-nav .live-action{color:#70eaff;background:linear-gradient(135deg,#10344a,#17284b);border-color:#277e9b}
+.dashboard-nav .live-action:hover{background:linear-gradient(135deg,#15516a,#27396b);border-color:#56eaff;box-shadow:0 0 18px #29d7f333}
+.dashboard-nav .python-action{color:#c8adff;background:linear-gradient(135deg,#2a1d4b,#211d3e);border-color:#7556b6}
+.dashboard-nav .python-action:hover{background:linear-gradient(135deg,#3a2868,#302658);border-color:#b18aff;box-shadow:0 0 18px #a77bff33}
+.nav-action-icon{font-size:14px;line-height:1}
+@media(max-width:620px){.dashboard-nav{gap:5px}.dashboard-nav .nav-link{padding:8px 7px}.dashboard-nav .nav-action{padding:8px 9px;font-size:10px}}
 </style>
 <section id="codelabWelcome" aria-label="CodeLab landing page">
  <div class="welcome-nav"><div class="welcome-brand"><span class="welcome-logo">C</span>CodeLab</div><small>NON-BINARY CODES · ENCODING · DECODING</small></div>
@@ -238,7 +251,7 @@ header nav a{color:#d3dcf4;font-weight:700}
  document.getElementById('launchCodeLab').addEventListener('click',()=>openCodeLab('learn'));
  document.getElementById('browseCodeLab').addEventListener('click',()=>openCodeLab('modules'));
 </script>
-<header><div class="brand"><div class="logo">C</div>CodeLab <span style="font-weight:500;color:#80919b;font-size:12px">/ DIGITAL LEARNING</span></div><nav class="dashboard-nav"><a href="#home">Home</a><a href="#learn">Learn</a><a href="#workspace">Live Lab</a><a href="#pythonPanel">Python Lab</a></nav><span style="font-size:12px;color:#71838d">No account · Runs locally</span></header>
+<header><div class="brand"><div class="logo">C</div>CodeLab <span style="font-weight:500;color:#80919b;font-size:12px">/ DIGITAL LEARNING</span></div><nav class="dashboard-nav"><a class="nav-link" href="#home">Home</a><a class="nav-link" href="#learn">Learn</a><a class="nav-action live-action" href="#workspace"><span class="nav-action-icon">⚡</span> Live Lab</a><a class="nav-action python-action" href="#pythonPanel"><span class="nav-action-icon">⌘</span> Python Lab</a></nav><span style="font-size:12px;color:#71838d">No account · Runs locally</span></header>
 <div class="wrap">
 <section class="dashboard-overview" id="home">
  <div class="dashboard-topline"><div><span class="dash-kicker">CODELAB LEARNING SPACE</span><h1>Explore. Encode. Decode.</h1><p>Choose a learning area or jump into a live encoding experiment.</p></div><span class="dash-chip">● Interactive environment</span></div>
@@ -636,10 +649,8 @@ initProfile();
      return;
     }
     if(id==='applications'){
-     // Reed–Solomon concept panel includes real-world applications (QR, optical media, storage).
-     if(typeof setModule==='function')setModule('rs');
-     if(typeof switchTab==='function')switchTab('concept');
-     byId('learn')?.scrollIntoView({behavior:'smooth',block:'start'});
+     // Show the complete catalogue of all original learning modules.
+     byId('modules')?.scrollIntoView({behavior:'smooth',block:'start'});
      return;
     }
     if(typeof setModule==='function')setModule(id);
