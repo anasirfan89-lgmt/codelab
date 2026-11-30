@@ -130,33 +130,123 @@ button:active{transform:scale(.97)}
 <body>
 
 <style>
-/* New CodeLab welcome screen inspired by the supplied AlgoVision reference */
-body.welcome-mode{background:#ffffff;color:#173b2d;overflow-x:hidden}
+/* Cyber-tech welcome screen. Original CodeLab app below is preserved. */
+body.welcome-mode{background:#070b18;color:#edf4ff;overflow-x:hidden}
 body.welcome-mode>header,body.welcome-mode>.wrap,body.welcome-mode>footer{display:none!important}
-#codelabWelcome{min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 88% 8%,#e2f5e9 0,transparent 34%),radial-gradient(ellipse at 5% 82%,#eff9f1 0,transparent 38%),linear-gradient(125deg,#ffffff,#f8fcf8 58%,#f1f9f2);color:#173b2d;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
-.welcome-nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5vw,76px);position:relative;z-index:2;border-bottom:1px solid #e4eee6}
-.welcome-brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:850;letter-spacing:-.5px}.welcome-logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#16834b,#35b86b);display:grid;place-items:center;box-shadow:0 6px 20px #16834b30;color:white}
-.welcome-nav small{color:#718579;font-size:12px}
-.welcome-content{max-width:1120px;margin:0 auto;padding:clamp(90px,13vh,150px) 28px 70px;position:relative;z-index:1}
-.welcome-eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:#648071;text-transform:uppercase;margin-bottom:26px}.welcome-eyebrow:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#20a45a;margin-right:10px;box-shadow:0 0 12px #20a45a}
-.welcome-content h1{font-size:clamp(43px,6.5vw,76px);line-height:1.02;letter-spacing:-3.5px;max-width:760px;margin:0 0 24px;font-weight:850}.welcome-content h1 span{color:#16834b}
-.welcome-description{max-width:720px;color:#617568;font-size:clamp(15px,1.5vw,18px);line-height:1.8;margin:0 0 34px}
-.welcome-actions{display:flex;gap:13px;flex-wrap:wrap}.welcome-btn{border:1px solid transparent;border-radius:11px;padding:15px 23px;font-weight:800;font-size:14px;cursor:pointer;transition:.22s}.welcome-btn.primary{background:#16834b;color:#fff;box-shadow:0 8px 28px #16834b35}.welcome-btn.secondary{background:#fff;border-color:#cbded0;color:#23633f}.welcome-btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #16834b25}
-.welcome-stats{display:flex;gap:48px;flex-wrap:wrap;margin-top:56px}.welcome-stat strong{display:block;font-size:25px;letter-spacing:-1px;color:#173b2d}.welcome-stat span{font-size:12px;color:#718579}
-.welcome-orbit{position:absolute;width:440px;height:440px;right:4%;top:25%;border:1px solid #16834b18;border-radius:50%;pointer-events:none;animation:orbit 26s linear infinite}.welcome-orbit:before,.welcome-orbit:after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#25a65a;box-shadow:0 0 28px #25a65a;top:12%;left:18%}.welcome-orbit:after{width:28px;height:28px;top:auto;left:auto;right:10%;bottom:25%;background:#78c995}.welcome-orbit-two{position:absolute;width:650px;height:650px;right:-9%;top:12%;border:1px solid #42a96b18;border-radius:50%;pointer-events:none;animation:orbit 38s linear infinite reverse}.welcome-orbit-two:after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#9bd9ad;box-shadow:0 0 25px #9bd9ad;left:20%;bottom:18%}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@media(max-width:700px){.welcome-orbit,.welcome-orbit-two{opacity:.35;right:-55%;top:40%}.welcome-content{padding-top:85px}.welcome-content h1{letter-spacing:-2px}.welcome-stats{gap:25px;margin-top:42px}}
+#codelabWelcome{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 15% 12%,#17356b88,transparent 36%),radial-gradient(ellipse at 85% 78%,#54217c66,transparent 35%),linear-gradient(135deg,#070b18,#0b1025 52%,#11102a);color:#edf4ff;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+#codelabWelcome:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.24;background-image:linear-gradient(#5265a01c 1px,transparent 1px),linear-gradient(90deg,#5265a01c 1px,transparent 1px);background-size:42px 42px}
+.welcome-nav{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5vw,78px);position:relative;z-index:3;border-bottom:1px solid #b9c9ff20;background:#080d1c88;backdrop-filter:blur(14px)}
+.welcome-brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:850;letter-spacing:-.5px}.welcome-logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#00d5ef,#8057ff 65%,#fa4eaa);display:grid;place-items:center;box-shadow:0 0 28px #00c9ff55;color:#07101e;font-weight:950}
+.welcome-nav small{color:#9eaccd;font-size:11px;letter-spacing:1.5px;font-weight:750}
+.welcome-content{max-width:1240px;margin:0 auto;padding:clamp(76px,11vh,125px) 30px 64px;position:relative;z-index:2}
+.welcome-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:850;letter-spacing:2px;color:#76eaff;text-transform:uppercase;margin-bottom:24px;padding:8px 13px;border:1px solid #31d8f544;border-radius:30px;background:#0c203a99}.welcome-eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#39f3b0;box-shadow:0 0 14px #39f3b0}
+.welcome-content h1{font-size:clamp(44px,7vw,82px);line-height:1.02;letter-spacing:-4px;max-width:850px;margin:0 0 24px;font-weight:900}.welcome-content h1 span{background:linear-gradient(90deg,#40eaff,#9a78ff 52%,#ff68bd);background-clip:text;-webkit-background-clip:text;color:transparent}
+.welcome-description{max-width:760px;color:#b2bfdc;font-size:clamp(15px,1.5vw,18px);line-height:1.8;margin:0 0 34px}
+.welcome-actions{display:flex;gap:14px;flex-wrap:wrap}.welcome-btn{border:1px solid transparent;border-radius:12px;padding:15px 24px;font-weight:850;font-size:14px;cursor:pointer;transition:transform .2s,box-shadow .2s}.welcome-btn.primary{background:linear-gradient(100deg,#00cfe8,#7765ff);color:#07101e;box-shadow:0 8px 30px #286dff55}.welcome-btn.secondary{background:#ffffff08;border-color:#9caeea55;color:#eef3ff}.welcome-btn:hover{transform:translateY(-3px);box-shadow:0 12px 34px #386dff55}
+.welcome-highlights{display:flex;gap:12px;flex-wrap:wrap;margin-top:54px}.welcome-highlight{min-width:155px;padding:15px 17px;border:1px solid #8ba2ed2b;border-radius:14px;background:linear-gradient(145deg,#17213bba,#10182dbb)}.welcome-highlight strong{display:block;font-size:22px;color:#fff}.welcome-highlight span{font-size:11px;color:#9eaccd}
+.welcome-visual{position:absolute;right:5%;top:25%;width:min(36vw,420px);height:360px;z-index:1;pointer-events:none}.welcome-node{position:absolute;display:grid;place-items:center;border:1px solid #59dcff88;background:linear-gradient(145deg,#162b4add,#10152be8);border-radius:17px;color:#eafaff;font:800 13px ui-monospace,monospace;box-shadow:0 0 28px #16c9f322;animation:nodeFloat 4s ease-in-out infinite}.welcome-node.n1{width:112px;height:76px;left:12%;top:9%;color:#5cecff}.welcome-node.n2{width:125px;height:76px;right:3%;top:37%;animation-delay:-1.3s;color:#bd9cff;border-color:#9c70ff88}.welcome-node.n3{width:130px;height:76px;left:22%;bottom:6%;animation-delay:-2.2s;color:#62f4bf;border-color:#52e6b588}.welcome-wire{position:absolute;height:2px;background:linear-gradient(90deg,#36ddff,#986dff,#4cf0ba);transform-origin:left center;filter:drop-shadow(0 0 5px #50dfff)}.welcome-wire.w1{width:190px;left:35%;top:29%;transform:rotate(22deg)}.welcome-wire.w2{width:170px;left:29%;top:68%;transform:rotate(-35deg)}
+@keyframes nodeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:850px){.welcome-visual{opacity:.25;right:-8%;top:30%;width:55vw}.welcome-content{padding-top:78px}.welcome-content h1{letter-spacing:-2.5px}}
+@media(max-width:600px){.welcome-nav small{display:none}.welcome-visual{opacity:.16;right:-30%;top:40%}.welcome-content{padding:70px 22px 48px}.welcome-highlights{gap:8px;margin-top:38px}.welcome-highlight{min-width:calc(50% - 6px)}}
+
+/* ===== CodeLab dashboard cyber-tech visual refresh ===== */
+:root{--ink:#edf3ff;--muted:#a3b1d0;--bg:#080d1c;--panel:#111a30;--line:#293754;--teal:#28d8f2;--teal2:#50e6c0;--coral:#ff70b7;--gold:#ffc76b;--violet:#a78bfa;--green:#52e6ad;--shadow:0 16px 42px #0008}
+body{background:radial-gradient(ellipse at 8% 0%,#17264a 0,transparent 36%),radial-gradient(ellipse at 100% 40%,#24153f 0,transparent 30%),var(--bg);color:var(--ink)}
+header{background:#0b1224ed;border-bottom:1px solid #344363;box-shadow:0 8px 30px #0004;backdrop-filter:blur(14px)}
+.brand{color:#f1f6ff}.logo{background:linear-gradient(135deg,#00d8ee,#805bff 70%,#f05da9);color:#07101e;box-shadow:0 0 24px #00d8ee44}
+nav{color:#aab8d7}nav a:hover{color:#4de6fa}
+.wrap{max-width:1480px}
+.hero{background:radial-gradient(circle at 85% 20%,#a65bff35,transparent 32%),linear-gradient(115deg,#101d3a,#142d55 55%,#27204c);border:1px solid #47618d;box-shadow:0 18px 50px #0006}
+.eyebrow{color:#60e9ff}.hero p{color:#c4d4f5}.hero-art{filter:drop-shadow(0 0 22px #3edfff66)}
+.pill{border-color:#6a82ad80;background:#ffffff0d;color:#d7e6ff}
+.sidebar,.content-card,.module-card{background:linear-gradient(155deg,#141f38,#10182c);border-color:#2b3c5d;box-shadow:0 14px 38px #0005}
+.sidebar{color:#eaf1ff}.side-title,.group{color:#8195bc}
+.search{background:#0a1327;border-color:#344768;color:#eef4ff;outline-color:#31dff2}.search::placeholder{color:#8192b5}
+.navitem{color:#b8c7e4}.navitem:hover{background:#1b2c4b;color:#eafaff}.navitem.active{background:linear-gradient(90deg,#123d58,#25224d);color:#65eaff;box-shadow:inset 3px 0 #36e4f5}
+.dot{background:#49e5c2;box-shadow:0 0 10px #49e5c288}
+.content-card{color:#edf3ff}.kicker{color:#4ee5f5}.module-head h2,.section-title{color:#f2f6ff}.desc{color:#aab9d7}.tag{background:#3a2b24;color:#ffc77a;border:1px solid #79543b}
+.tabs{border-color:#2b3c5d}.tab{color:#aebcda}.tab:hover{background:#1b2944;color:#e9f5ff}.tab.active{background:#123d54;color:#65eaff;box-shadow:inset 0 -2px #3cdeed}
+.box{background:linear-gradient(145deg,#121f37,#0d172b);border-color:#2c3f61;color:#eaf2ff}.box h3{color:#eaf2ff}
+.field label{color:#b8c9e8}.field input,.field select{background:#091326;border-color:#35496d;color:#eff6ff;outline-color:#38dff1}.field input::placeholder{color:#8092b5}
+.hint{color:#8295ba}
+.btn{background:linear-gradient(100deg,#00cfe8,#6f68ff);color:#07101e;box-shadow:0 6px 18px #286dff33}.btn.secondary{background:#173a50;color:#73eaff;border:1px solid #28627b}.btn.ghost{background:#111e35;border:1px solid #405274;color:#d4e0f8}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.result{background:#0b172a;border-color:#304566}.result-label{color:#90a4c9}.result-value{color:#56e7f3}
+.step{background:#101d33;border-color:#2b3e60}.step p{color:#b2c1de}.stepnum{background:#183d55;color:#65eaff}.step.current{border-color:#36dce9;background:#123146;box-shadow:0 0 0 2px #36dce922}.step.current .stepnum{background:#23bfd8;color:#06101c}
+.bit{background:#172640;border-color:#344968;color:#edf5ff}.bit.hot{background:#472b35;border-color:#a95367;color:#ffb3bd}.bit.good{background:#153d38;border-color:#398b75;color:#8ff3c8}
+.note{background:#352d20;border-color:#735d32;color:#ffdc91}
+.diagram-panel{background:linear-gradient(145deg,#101e35,#131b31);border-color:#304566}.diagram-title{color:#54e4f3}.diagram-caption{color:#a5b7d8}
+.dbit{background:#1a2944;border-color:#3a4e70;color:#eff5ff}.dbit.parity{background:#30284e;border-color:#6959a5;color:#d0c4ff}.dbit.error{background:#472735;border-color:#a6536a;color:#ffc0c9}.dbit.fixed{background:#173e37;border-color:#3a9279;color:#a2f4d0}
+.xor-gate{background:#30251f;border-color:#d58b54;color:#ffd09e}.crc-stage{background:#111f36;border-color:#334969}.crc-stage strong{color:#a8b9d8}.crc-row{color:#e8f4ff}
+.parity-legend{color:#aabbd8}
+.module-card{transition:transform .22s,border-color .22s,box-shadow .22s}.module-card:hover{transform:translateY(-4px);border-color:#43d8ed;box-shadow:0 15px 35px #0007,0 0 0 1px #43d8ed22}.module-card .ico{background:linear-gradient(135deg,#173d57,#302454);color:#64eaff}.module-card h3{color:#eef4ff}.module-card p{color:#a7b7d6}
+footer{background:#090f20;border-top:1px solid #2c3c5b;color:#aebcda}
+.python-shell,.python-panel{border-color:#344b70;background:#091426;box-shadow:0 12px 32px #0005}
+.python-shell>summary,.python-head,.python-foot{background:#132743;color:#e4f0ff}.python-shell>summary:after{color:#54e6f3}
+.python-head p,.python-foot{color:#a9bddf}.python-editor-wrap{border-color:#2b4263}.python-run{background:linear-gradient(100deg,#36e6c1,#36cfe8);color:#071521}.python-reset{background:#273957;color:#e3edff}
+#pythonCode{background:#07101f;border-color:#304b70;color:#a8f5d8;outline-color:#41e4c1}#pythonOutput{background:#050d18;border-color:#304b70;color:#a8f5d8}
+input,select,textarea{color-scheme:dark}
+::selection{background:#3b6b9b;color:#fff}
+@media(max-width:900px){.sidebar{background:#111a30}.layout{gap:16px}}
+
+/* Reference-inspired CodeLab second-page dashboard */
+header nav a[href="#learn"]{display:none}
+header nav a{color:#d3dcf4;font-weight:700}
+.dashboard-overview{margin:0 0 28px;padding:12px 0 0}
+.dashboard-topline{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:8px 0 22px}
+.dash-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:#6eeaff}
+.dashboard-topline h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1.3px;margin:7px 0;color:#f4f6ff}
+.dashboard-topline p{margin:0;color:#a8b8d9;font-size:13px}
+.dash-chip{border:1px solid #2c826f;background:#12372f;color:#6af0c2;padding:8px 12px;border-radius:30px;font-size:11px;font-weight:800;white-space:nowrap}
+.feature-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feature-card{min-height:104px;text-align:left;padding:15px 17px;border-radius:17px;background:#111a30;display:flex;flex-direction:column;align-items:flex-start;gap:4px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;border:1px solid var(--card-color);box-shadow:inset 0 0 22px color-mix(in srgb,var(--card-color) 10%,transparent),0 10px 24px #0003}
+.feature-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0007,0 0 18px color-mix(in srgb,var(--card-color) 22%,transparent)}
+.feature-icon{font-size:20px;color:var(--card-color);line-height:1.2;margin-bottom:3px}
+.feature-card strong{font-size:14px;color:#f5f7ff}.feature-card small{font-size:11px;color:#a9b8d7}
+.feature-card.cyan{--card-color:#49dcf5}.feature-card.violet{--card-color:#b17aff}.feature-card.pink{--card-color:#ff6cae}.feature-card.amber{--card-color:#ffbd55}.feature-card.green{--card-color:#52e5a2}.feature-card.blue{--card-color:#8d9bff}
+.codeflow-panel{margin-top:15px;padding:19px 20px;border:1px solid #a34bff;border-radius:19px;background:radial-gradient(ellipse at 15% 5%,#6335a866,transparent 40%),linear-gradient(110deg,#24134c,#30135c 55%,#211b55);box-shadow:0 12px 35px #0005,inset 0 0 30px #a34bff12;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.4fr);gap:22px;align-items:center}
+.codeflow-title{font-size:20px;font-weight:900;color:#f5eaff;letter-spacing:-.4px}.codeflow-copy p{font-size:12px;line-height:1.6;color:#d6c9f7;max-width:390px;margin:7px 0 13px}
+.codeflow-inputrow{display:flex;gap:8px;flex-wrap:wrap}.codeflow-inputrow input{width:120px;background:#111a35;border:1px solid #7463c6;border-radius:9px;padding:10px;color:#fff;font:700 14px ui-monospace,monospace}.codeflow-inputrow button{border:0;border-radius:30px;padding:10px 16px;background:linear-gradient(90deg,#35e7f4,#f06cc9);color:#10132d;font-size:11px;font-weight:900;cursor:pointer}.codeflow-copy>small{display:block;color:#b9a8e5;font-size:10px;margin-top:7px}
+.codeflow-flow{display:grid;grid-template-columns:minmax(75px,1fr) 26px minmax(110px,1.25fr) 26px minmax(110px,1.25fr);gap:7px;align-items:center}
+.flow-stage{min-width:0;text-align:center;display:grid;gap:4px}.flow-stage b{font-size:11px;color:#f3eaff}.flow-stage small{font-size:9px;color:#c2b3e9}.flow-stage strong{border:2px solid #d84dff;background:#171b42;border-radius:10px;padding:10px 5px;color:#fff;font:800 12px ui-monospace,monospace;overflow-wrap:anywhere}.flow-stage:nth-of-type(3) strong{border-color:#40cfff}.flow-stage.decoded strong{border-color:#5be5ae}.codeflow-flow>i{height:3px;background:linear-gradient(90deg,#e66bff,#54eaff,#6df0bb);position:relative}.codeflow-flow>i:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;left:0;top:-2.5px;box-shadow:0 0 9px #fff,0 0 16px #62f4ff;opacity:.25}
+.codeflow-flow.is-running>i:after{opacity:1;animation:codeflowTravel .72s ease-in-out 1 both}
+.codeflow-flow.is-running>i:nth-of-type(2):after{animation-delay:0s}
+@keyframes codeflowTravel{0%{left:0;transform:scale(.8);opacity:.3}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);transform:scale(1.25);opacity:.4}}
+#codeflowStatus{grid-column:1/-1;text-align:center;color:#b9a9e7;font-size:9px;margin:0}
+.dashboard-benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 26px;padding:16px 5px;border-bottom:1px solid #283653;border-top:1px solid #283653}
+.dashboard-benefits div{display:grid;gap:4px}.dashboard-benefits b{font-size:11px;color:#e3eaff}.dashboard-benefits small{font-size:10px;color:#91a3c8}
+@media(max-width:850px){.codeflow-panel{grid-template-columns:1fr}.codeflow-flow{max-width:700px}.dashboard-topline{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.feature-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-card{min-height:112px;padding:12px}.codeflow-panel{padding:15px}.codeflow-flow{grid-template-columns:1fr;gap:8px}.codeflow-flow>i{height:2px;width:45%;justify-self:center;transform:rotate(90deg);margin:7px 0}.dashboard-benefits{grid-template-columns:repeat(2,1fr)}}
+
+/* Header navigation matches the supplied CodeLab reference */
+.dashboard-nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px)}.dashboard-nav a{font-size:12px;font-weight:800;letter-spacing:.2px;color:#d8e4ff;text-decoration:none;padding:9px 0;transition:color .2s}.dashboard-nav a:hover{color:#53eaff}
+@media(max-width:620px){.dashboard-nav{gap:12px}.dashboard-nav a{font-size:10px}}
+
+#codeflowEncode{position:relative;z-index:5;pointer-events:auto;cursor:pointer}#codeflowInput{position:relative;z-index:5;pointer-events:auto}#codeflowEncode.encoded-success{background:linear-gradient(90deg,#5be6ad,#46d8ed);color:#08172a}
+
+/* Refined compact navigation controls */
+.dashboard-nav{display:flex;align-items:center;gap:clamp(8px,1.5vw,18px);flex-wrap:wrap}
+.dashboard-nav a{font-size:12px;font-weight:800;letter-spacing:.15px;text-decoration:none;transition:all .2s ease;white-space:nowrap}
+.dashboard-nav .nav-link{color:#b8c7e6;padding:9px 11px;border-radius:9px}
+.dashboard-nav .nav-link:hover{color:#62eaff;background:#132b46}
+.dashboard-nav .nav-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:11px;border:1px solid;box-shadow:0 5px 16px #0003}
+.dashboard-nav .live-action{color:#70eaff;background:linear-gradient(135deg,#10344a,#17284b);border-color:#277e9b}
+.dashboard-nav .live-action:hover{background:linear-gradient(135deg,#15516a,#27396b);border-color:#56eaff;box-shadow:0 0 18px #29d7f333}
+.dashboard-nav .python-action{color:#c8adff;background:linear-gradient(135deg,#2a1d4b,#211d3e);border-color:#7556b6}
+.dashboard-nav .python-action:hover{background:linear-gradient(135deg,#3a2868,#302658);border-color:#b18aff;box-shadow:0 0 18px #a77bff33}
+.nav-action-icon{font-size:14px;line-height:1}
+@media(max-width:620px){.dashboard-nav{gap:5px}.dashboard-nav .nav-link{padding:8px 7px}.dashboard-nav .nav-action{padding:8px 9px;font-size:10px}}
+
+.dashboard-nav .home-action{color:#8ff2c7;background:linear-gradient(135deg,#123d38,#172e3d);border-color:#348d78;box-shadow:0 5px 16px #0003}
+.dashboard-nav .home-action:hover{color:#c2ffe7;background:linear-gradient(135deg,#185449,#1d4050);border-color:#61efbd;box-shadow:0 0 18px #43e5b533}
 </style>
-<section id="codelabWelcome" aria-label="CodeLab welcome page">
- <div class="welcome-nav"><div class="welcome-brand"><span class="welcome-logo">C</span>CodeLab</div><small>NON-BINARY CODES · INTERACTIVE LEARNING</small></div>
- <div class="welcome-orbit"></div><div class="welcome-orbit-two"></div>
- <div class="welcome-content">
-  <div class="welcome-eyebrow">Open source · Educational · Runs in your browser</div>
-  <h1>See algorithms.<br>Don’t just <span>read</span> them.</h1>
-  <p class="welcome-description">CodeLab turns non-binary codes, encoding, decoding and error-control techniques into step-by-step interactive visualizations. Edit the input, explore each algorithm, and watch the process happen.</p>
-  <div class="welcome-actions"><button class="welcome-btn primary" id="launchCodeLab">Launch the Visualizer&nbsp; →</button><button class="welcome-btn secondary" id="browseCodeLab">Browse Modules</button></div>
-  <div class="welcome-stats"><div class="welcome-stat"><strong>09</strong><span>Interactive modules</span></div><div class="welcome-stat"><strong>Zero</strong><span>Sign-ups needed</span></div><div class="welcome-stat"><strong>100%</strong><span>In your browser</span></div></div>
- </div>
+<section id="codelabWelcome" aria-label="CodeLab landing page">
+ <div class="welcome-nav"><div class="welcome-brand"><span class="welcome-logo">C</span>CodeLab</div><small>NON-BINARY CODES · ENCODING · DECODING</small></div>
+ <div class="welcome-visual" aria-hidden="true"><div class="welcome-wire w1"></div><div class="welcome-wire w2"></div><div class="welcome-node n1">INPUT · q-ARY</div><div class="welcome-node n2">ENCODE</div><div class="welcome-node n3">DECODE · VERIFY</div></div>
+ <main class="welcome-content"><div class="welcome-eyebrow">Interactive learning environment</div>
+ <h1>Explore the World<br>Beyond <span>Binary</span></h1>
+ <p class="welcome-description">Discover non-binary codes and their applications through interactive encoding and decoding techniques. Explore algorithms, experiment with inputs, and understand how error-control methods work step by step.</p>
+ <div class="welcome-actions"><button class="welcome-btn primary" id="launchCodeLab">Start Learning&nbsp; →</button><button class="welcome-btn secondary" id="browseCodeLab">Explore Labs&nbsp; ↗</button></div>
+ <div class="welcome-highlights"><div class="welcome-highlight"><strong>09</strong><span>Interactive algorithm modules</span></div><div class="welcome-highlight"><strong>q-ary</strong><span>Beyond binary systems</span></div><div class="welcome-highlight"><strong>Python</strong><span>In-browser code editor</span></div></div></main>
 </section>
 <script>
  document.body.classList.add('welcome-mode');
@@ -164,23 +254,24 @@ body.welcome-mode>header,body.welcome-mode>.wrap,body.welcome-mode>footer{displa
  document.getElementById('launchCodeLab').addEventListener('click',()=>openCodeLab('learn'));
  document.getElementById('browseCodeLab').addEventListener('click',()=>openCodeLab('modules'));
 </script>
-<header><div class="brand"><div class="logo">C</div>CodeLab <span style="font-weight:500;color:#80919b;font-size:12px">/ DIGITAL LEARNING</span></div><nav><a href="#learn">Learn</a><a href="#workspace">Live Lab</a><a href="#modules">Algorithms</a><a href="#about">About</a></nav><span style="font-size:12px;color:#71838d">No account · Runs locally</span></header>
+<header><div class="brand"><div class="logo">C</div>CodeLab <span style="font-weight:500;color:#80919b;font-size:12px">/ DIGITAL LEARNING</span></div><nav class="dashboard-nav"><a class="nav-action home-action" href="#home"><span class="nav-action-icon">⌂</span> Home</a><a class="nav-link" href="#learn">Learn</a><a class="nav-action live-action" href="#workspace"><span class="nav-action-icon">⚡</span> Live Lab</a><a class="nav-action python-action" href="#pythonPanel"><span class="nav-action-icon">⌘</span> Python Lab</a></nav><span style="font-size:12px;color:#71838d">No account · Runs locally</span></header>
 <div class="wrap">
-<section class="hero"><div><div class="eyebrow">Interactive coding studio</div><h1>Make error-control codes<br>visible, step by step.</h1><p>Explore non-binary codes, encoding, decoding and error detection. Change input values, press Solve, then Play to watch every algorithm step animate in your browser.</p><div class="stats"><span class="pill">Live calculations</span><span class="pill">Step-by-step algorithms</span><span class="pill">Beginner friendly</span></div></div><div class="hero-art">◈<br><span style="font-size:17px;letter-spacing:3px">CODE / CHECK / FIX</span></div></section>
-
-<details class="profile-editor" id="profileEditor">
- <summary>✎ Add your details / personalize this website</summary>
- <div class="profile-grid">
-  <label>Your name<input id="profileName" placeholder="Enter your name"></label>
-  <label>University / Institute<input id="profileUniversity" placeholder="Enter university name"></label>
-  <label>Program / Semester<input id="profileProgram" placeholder="e.g. BS Cyber Security Technology — Semester 6"></label>
-  <label>Subject / Course<input id="profileSubject" placeholder="Enter subject name"></label>
-  <label>Instructor / Submitted to<input id="profileInstructor" placeholder="Enter instructor name"></label>
-  <label>Project title<input id="profileProject" placeholder="Non-Binary Codes, Applications, Encoding and Decoding Techniques"></label>
+<section class="dashboard-overview" id="home">
+ <div class="dashboard-topline"><div><span class="dash-kicker">CODELAB LEARNING SPACE</span><h1>Explore. Encode. Decode.</h1><p>Choose a learning area or jump into a live encoding experiment.</p></div><span class="dash-chip">● Interactive environment</span></div>
+ <div class="feature-cards">
+  <button class="feature-card cyan" data-jump="intro"><span class="feature-icon">⌘</span><strong>Non-Binary Basics</strong><small>q-ary systems and representations</small></button>
+  <button class="feature-card violet" data-jump="radix"><span class="feature-icon">⇄</span><strong>Encoding Techniques</strong><small>Convert data into codewords</small></button>
+  <button class="feature-card pink" data-jump="repeat"><span class="feature-icon">⌕</span><strong>Decoding Techniques</strong><small>Majority-vote decoding and recovery</small></button>
+  <button class="feature-card amber" data-jump="crc"><span class="feature-icon">◉</span><strong>Error Control Codes</strong><small>Detect and correct transmission errors</small></button>
+  <button class="feature-card green" data-jump="applications"><span class="feature-icon">✿</span><strong>Applications</strong><small>Real-world use cases and examples</small></button>
+  <button class="feature-card blue" data-jump="python"><span class="feature-icon">♟</span><strong>Python Lab</strong><small>Open the Python editor and output</small></button>
  </div>
- <div class="profile-actions"><button type="button" id="saveProfile">Save my details</button><span id="profileStatus">Details are saved only in this browser.</span></div>
-</details>
-
+ <section class="codeflow-panel" aria-label="CodeFlow live lab demo">
+  <div class="codeflow-copy"><div class="codeflow-title">⚡ CodeFlow — Live Lab Demo</div><p>Enter a short message and watch this sample q-ary repetition encoder build the codeword.</p><div class="codeflow-inputrow"><input id="codeflowInput" value="201" maxlength="12" aria-label="Message symbols"><button id="codeflowEncode" type="button">Encode Message →</button></div><small>Use digits 0–3 for this demo.</small></div>
+  <div class="codeflow-flow"><div class="flow-stage"><b>Input</b><small>Message</small><strong id="flowInput">201</strong></div><i></i><div class="flow-stage"><b>Encoding</b><small>Repeat × 3</small><strong id="flowEncoded">222 · 000 · 111</strong></div><i></i><div class="flow-stage decoded"><b>Output</b><small>Codeword</small><strong id="flowOutput">222 000 111</strong></div><p id="codeflowStatus">Demo uses repetition factor three.</p></div>
+ </section>
+ <div class="dashboard-benefits"><div><b>▣ &nbsp;Interactive Learning</b><small>Hands-on concept understanding</small></div><div><b>◆ &nbsp;Step-by-Step Labs</b><small>Visual and guided solutions</small></div><div><b>◉ &nbsp;Python Integration</b><small>Practice with real code</small></div><div><b>▤ &nbsp;Real Applications</b><small>From theory to real-world use</small></div></div>
+</section>
 <div class="layout" id="learn">
 <aside class="sidebar"><div class="side-title">LEARNING MODULES</div><input class="search" id="filter" placeholder="⌕  Search algorithms…">
 <div class="group">Foundations</div>
@@ -205,6 +296,28 @@ body.welcome-mode>header,body.welcome-mode>.wrap,body.welcome-mode>footer{displa
 </div>
 <footer id="about"><div><strong style="font-size:16px">CodeLab</strong><br>Visual learning for coding and error control.</div><div>Educational demonstration · Client-side calculations<br>Use the algorithms panel to explore each method.</div><div>Non-Binary Codes · Encoding · Decoding</div></footer>
 <script>
+
+// Dashboard feature cards open the matching original learning module.
+document.querySelectorAll('.feature-card[data-jump]').forEach(card=>card.addEventListener('click',()=>{
+ const target=document.querySelector('.navitem[data-algo="'+card.dataset.jump+'"]');
+ if(target){target.click();document.getElementById('learn')?.scrollIntoView({behavior:'smooth'});}
+}));
+// Small live q-ary repetition demo (independent of the original algorithm modules).
+(function(){
+ const input=document.getElementById('codeflowInput'),button=document.getElementById('codeflowEncode');
+ if(!input||!button)return;
+ function encode(){
+  const value=input.value.trim();
+  const status=document.getElementById('codeflowStatus');
+  if(!value||!/^[0-3]+$/.test(value)){status.textContent='Please enter one or more digits from 0 to 3.';return;}
+  const groups=[...value].map(ch=>ch.repeat(3));
+  document.getElementById('flowInput').textContent=value;
+  document.getElementById('flowEncoded').textContent=groups.join(' · ');
+  document.getElementById('flowOutput').textContent=groups.join(' ');
+  status.textContent='Encoded '+value.length+' symbol(s) with repetition factor 3.';
+ }
+ button.addEventListener('click',encode);input.addEventListener('keydown',e=>{if(e.key==='Enter')encode();});
+})();
 const modules={
 intro:{title:"Non-binary code basics",group:"FOUNDATIONS",level:"START HERE",desc:"A non-binary code uses an alphabet containing more than two symbols. The alphabet size is written q.",concept:"Binary codes use {0,1}. Ternary codes use {0,1,2}; quaternary codes use {0,1,2,3}. A q-ary symbol can represent one of q possible values. Non-binary codes are useful when symbols are processed in groups or when finite-field mathematics is used.",app:"Applications: multi-level data representation, algebraic error-correcting codes, digital storage and communication systems.",algo:"1. Choose an alphabet Σ with q symbols.\n2. Map each source item to a symbol in Σ.\n3. Group symbols into a message vector.\n4. If protection is required, add redundant symbols using an error-control code."},
 radix:{title:"Base-q representation",group:"FOUNDATIONS",level:"BEGINNER",desc:"Convert a non-negative integer into symbols from a chosen base-q alphabet.",concept:"In base q, each digit is in the range 0 to q−1. Repeated division by q produces the digits from right to left.",app:"Useful for understanding non-binary alphabets and representing values in compact symbol systems.",algo:"1. Divide the number by q.\n2. Record the remainder.\n3. Replace the number with the quotient.\n4. Repeat until quotient is zero.\n5. Reverse the recorded remainders."},
@@ -470,4 +583,114 @@ function initProfile(){
 }
 
 initProfile();
-</script></body></html>
+</script><script>
+/* CodeFlow live demo reliable event binding */
+(function(){
+ function setupCodeFlow(){
+  const input=document.getElementById('codeflowInput');
+  const button=document.getElementById('codeflowEncode');
+  const inputOut=document.getElementById('flowInput');
+  const encodedOut=document.getElementById('flowEncoded');
+  const outputOut=document.getElementById('flowOutput');
+  const status=document.getElementById('codeflowStatus');
+  if(!input||!button||!inputOut||!encodedOut||!outputOut||!status)return;
+  function encodeMessage(){
+   const value=input.value.trim();
+   if(!value){status.textContent='Enter a message first.';input.focus();return;}
+   if(!/^[0-3]+$/.test(value)){status.textContent='Invalid input. Use digits 0, 1, 2, or 3 only.';input.focus();return;}
+   const encoded=Array.from(value,ch=>ch.repeat(3));
+   inputOut.textContent=value;
+   encodedOut.textContent=encoded.join(' · ');
+   outputOut.textContent=encoded.join(' ');
+   status.textContent='Success! Each input symbol has been repeated 3 times.';
+   button.textContent='Encoded ✓';
+   button.classList.add('encoded-success');
+   window.setTimeout(()=>{button.textContent='Encode Message →';button.classList.remove('encoded-success');},1100);
+  }
+  button.addEventListener('click',encodeMessage);
+  input.addEventListener('keydown',event=>{if(event.key==='Enter')encodeMessage();});
+  input.addEventListener('input',()=>{status.textContent='Ready to encode your message.';});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupCodeFlow,{once:true});
+ else setupCodeFlow();
+})();
+</script>
+
+<script>
+/* Final interaction pass: reliable dashboard navigation and CodeFlow controls */
+(function(){
+ function wireDashboard(){
+  const byId=id=>document.getElementById(id);
+  // Navigation always targets a visible, initialized section.
+  document.querySelectorAll('.dashboard-nav a').forEach(link=>{
+   link.addEventListener('click',event=>{
+    const target=link.getAttribute('href');
+    if(target==='#pythonPanel'){
+     event.preventDefault();
+     if(typeof setModule==='function')setModule('intro');
+     requestAnimationFrame(()=>byId('pythonPanel')?.scrollIntoView({behavior:'smooth',block:'center'}));
+    }else if(target==='#workspace'){
+     event.preventDefault();
+     byId('learn')?.scrollIntoView({behavior:'smooth'});
+    }else if(target==='#learn'||target==='#home'){
+     event.preventDefault();
+     byId(target.slice(1))?.scrollIntoView({behavior:'smooth'});
+    }
+   });
+  });
+  // Feature cards route to valid existing modules and panels.
+  document.querySelectorAll('.feature-card[data-jump]').forEach(card=>{
+   card.addEventListener('click',()=>{
+    const id=card.dataset.jump;
+    if(id==='python'){
+     // setModule renders the lab, which creates the Python editor dynamically.
+     if(typeof setModule==='function')setModule('intro');
+     const shell=byId('pythonPanel')?.closest('details');
+     if(shell)shell.open=true;
+     byId('learn')?.scrollIntoView({behavior:'smooth',block:'start'});
+     window.setTimeout(()=>byId('pythonPanel')?.scrollIntoView({behavior:'smooth',block:'center'}),350);
+     return;
+    }
+    if(id==='applications'){
+     // Show the complete catalogue of all original learning modules.
+     byId('modules')?.scrollIntoView({behavior:'smooth',block:'start'});
+     return;
+    }
+    if(typeof setModule==='function')setModule(id);
+    byId('learn')?.scrollIntoView({behavior:'smooth',block:'start'});
+   });
+  });
+  // Live demo: repeat each q-ary symbol three times and show validation feedback.
+  const input=byId('codeflowInput'),button=byId('codeflowEncode');
+  const inOut=byId('flowInput'),encodedOut=byId('flowEncoded'),out=byId('flowOutput'),status=byId('codeflowStatus');
+  const flow= document.querySelector('.codeflow-flow');
+  if(input&&button&&inOut&&encodedOut&&out&&status){
+   const encode=()=>{
+    const value=input.value.trim();
+    button.disabled=false;
+    button.textContent='Encode Message →';
+    if(!value){status.textContent='Please enter a message using digits 0–3.';input.focus();return;}
+    if(!/^[0-3]+$/.test(value)){status.textContent='Invalid message: use digits 0, 1, 2, or 3 only.';input.focus();return;}
+    const symbols=Array.from(value,ch=>ch.repeat(3));
+    inOut.textContent=value;
+    encodedOut.textContent=symbols.join(' · ');
+    out.textContent=symbols.join(' ');
+    status.textContent='✓ Encoding complete — each symbol is repeated three times.';
+    if(flow){
+     flow.classList.remove('is-running');
+     void flow.offsetWidth;
+     flow.classList.add('is-running');
+
+    }
+    button.textContent='Encoded ✓';
+   };
+   button.addEventListener('click',encode);
+   input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();encode();}});
+   input.addEventListener('input',()=>{status.textContent='Ready — enter digits 0–3 and select Encode Message.';});
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wireDashboard,{once:true});
+ else wireDashboard();
+})();
+</script>
+</body></html>
