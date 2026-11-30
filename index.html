@@ -247,8 +247,8 @@ header nav a{color:#d3dcf4;font-weight:700}
   <button class="feature-card violet" data-jump="radix"><span class="feature-icon">⇄</span><strong>Encoding Techniques</strong><small>Convert data into codewords</small></button>
   <button class="feature-card pink" data-jump="hamming"><span class="feature-icon">⌕</span><strong>Decoding Techniques</strong><small>Recover the original message</small></button>
   <button class="feature-card amber" data-jump="crc"><span class="feature-icon">◉</span><strong>Error Control Codes</strong><small>Detect and correct transmission errors</small></button>
-  <button class="feature-card green" data-jump="gf"><span class="feature-icon">✿</span><strong>Applications</strong><small>Real-world use cases and examples</small></button>
-  <button class="feature-card blue" data-jump="repeat"><span class="feature-icon">♟</span><strong>Python Lab</strong><small>Try a small Python-style coding demo</small></button>
+  <button class="feature-card green" data-jump="applications"><span class="feature-icon">✿</span><strong>Applications</strong><small>Real-world use cases and examples</small></button>
+  <button class="feature-card blue" data-jump="python"><span class="feature-icon">♟</span><strong>Python Lab</strong><small>Open the Python editor and output</small></button>
  </div>
  <section class="codeflow-panel" aria-label="CodeFlow live lab demo">
   <div class="codeflow-copy"><div class="codeflow-title">⚡ CodeFlow — Live Lab Demo</div><p>Enter a short message and watch this sample q-ary repetition encoder build the codeword.</p><div class="codeflow-inputrow"><input id="codeflowInput" value="201" maxlength="12" aria-label="Message symbols"><button id="codeflowEncode" type="button">Encode Message →</button></div><small>Use digits 0–3 for this demo.</small></div>
@@ -622,11 +622,19 @@ initProfile();
     }
    });
   });
-  // Every feature card selects its real algorithm and brings the lab into view.
+  // Each of the six overview cards opens the matching real learning content.
   document.querySelectorAll('.feature-card[data-jump]').forEach(card=>{
    card.addEventListener('click',()=>{
     const id=card.dataset.jump;
     if(typeof setModule==='function')setModule(id);
+    if(id==='python'){
+     const shell=byId('pythonPanel')?.closest('details');
+     if(shell)shell.open=true;
+     byId('learn')?.scrollIntoView({behavior:'smooth',block:'start'});
+     window.setTimeout(()=>byId('pythonPanel')?.scrollIntoView({behavior:'smooth',block:'center'}),250);
+     return;
+    }
+    if(id==='applications' && typeof switchTab==='function')switchTab('concept');
     byId('learn')?.scrollIntoView({behavior:'smooth',block:'start'});
    });
   });
