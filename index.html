@@ -209,7 +209,7 @@ header nav a{color:#d3dcf4;font-weight:700}
 .codeflow-flow{display:grid;grid-template-columns:minmax(75px,1fr) 26px minmax(110px,1.25fr) 26px minmax(110px,1.25fr);gap:7px;align-items:center}
 .flow-stage{min-width:0;text-align:center;display:grid;gap:4px}.flow-stage b{font-size:11px;color:#f3eaff}.flow-stage small{font-size:9px;color:#c2b3e9}.flow-stage strong{border:2px solid #d84dff;background:#171b42;border-radius:10px;padding:10px 5px;color:#fff;font:800 12px ui-monospace,monospace;overflow-wrap:anywhere}.flow-stage:nth-of-type(3) strong{border-color:#40cfff}.flow-stage.decoded strong{border-color:#5be5ae}.codeflow-flow>i{height:3px;background:linear-gradient(90deg,#e66bff,#54eaff,#6df0bb);position:relative}.codeflow-flow>i:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;left:0;top:-2.5px;box-shadow:0 0 9px #fff,0 0 16px #62f4ff;opacity:.25}
 .codeflow-flow.is-running>i:after{opacity:1;animation:codeflowTravel .72s ease-in-out 1 both}
-.codeflow-flow.is-running>i:nth-of-type(2):after{animation-delay:.72s}
+.codeflow-flow.is-running>i:nth-of-type(2):after{animation-delay:0s}
 @keyframes codeflowTravel{0%{left:0;transform:scale(.8);opacity:.3}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);transform:scale(1.25);opacity:.4}}
 #codeflowStatus{grid-column:1/-1;text-align:center;color:#b9a9e7;font-size:9px;margin:0}
 .dashboard-benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 26px;padding:16px 5px;border-bottom:1px solid #283653;border-top:1px solid #283653}
@@ -650,9 +650,7 @@ initProfile();
      flow.classList.remove('is-running');
      void flow.offsetWidth;
      flow.classList.add('is-running');
-     flow.querySelectorAll('i').forEach(line=>line.addEventListener('animationend',()=>{
-      if(!flow.querySelector('i.is-animating'))flow.classList.remove('is-running');
-     },{once:true}));
+
     }
     button.textContent='Encoded ✓';
    };
